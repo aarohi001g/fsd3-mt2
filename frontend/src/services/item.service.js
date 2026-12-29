@@ -1,0 +1,44 @@
+const API_URL = import.meta.env.VITE_API_URL;
+
+export const getItems = async () => {
+  const response = await fetch(`${API_URL}/api/items`);
+  if (!response.ok) throw new Error("Failed to fetch items");
+  return response.json();
+};
+
+export const createItem = async (itemData) => {
+  const response = await fetch(`${API_URL}/api/items`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(itemData),
+  });
+
+  if (!response.ok) throw new Error("Failed to create item");
+  return response.json();
+};
+
+export const getItem = async (id) => {
+  const response = await fetch(`${API_URL}/api/items/${id}`);
+  if (!response.ok) throw new Error("Failed to fetch item");
+  return response.json();
+};
+
+export const updateItem = async (id, itemData) => {
+  const response = await fetch(`${API_URL}/api/items/${id}`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(itemData),
+  });
+
+  if (!response.ok) throw new Error("Failed to update item");
+  return response.json();
+};
+
+export const deleteItem = async (id) => {
+  const response = await fetch(`${API_URL}/api/items/${id}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) throw new Error("Failed to delete item");
+  return response.json();
+};
