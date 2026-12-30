@@ -34,11 +34,16 @@ function BrowseItems() {
   };
 
   const filteredItems = items.filter((item) => {
-    const matchesSearch = item.itemName
-      .toLowerCase()
-      .includes(search.toLowerCase());
+    const searchText = search.toLowerCase();
+
+    const matchesSearch =
+      item.itemName.toLowerCase().includes(searchText) ||
+      item.description.toLowerCase().includes(searchText) ||
+      item.location.toLowerCase().includes(searchText) ||
+      item.category.toLowerCase().includes(searchText);
 
     const matchesType = !reportType || item.reportType === reportType;
+
     const matchesCategory = !category || item.category === category;
 
     return matchesSearch && matchesType && matchesCategory;
