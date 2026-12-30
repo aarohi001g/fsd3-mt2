@@ -1,4 +1,13 @@
 # Campus Lost and Found Portal
+# backend URL (render)
+https://campus-lost-found-api-fsd3-mt2.onrender.com
+
+# frontend URL (vercel)
+https://fsd3-mt2-plum.vercel.app/
+
+
+# github link
+https://github.com/aarohi001g/fsd3-mt2v
 
 ## Project Description
 
@@ -65,3 +74,4 @@ npm run dev
 
 Name: Aarohi Gupta
 Roll Number: 2500320100009
+
